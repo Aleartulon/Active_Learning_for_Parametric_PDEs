@@ -1,0 +1,34 @@
+# Wired to the self-contained demo (FNO + Random_Based on burgers_1D) configured in
+# config_training.yaml / config_general_sampling.yaml / config_dataset_general.yaml.
+#
+# Prerequisites:
+#   1. Run `python -m src.common_training.main` once so that checkpoints exist under
+#      saved_logs/burgers_1D/FNO/first/adaptive_sampling_schemes/Random_Based/demo/.
+#   2. Generate the testing dataset by temporarily setting
+#        purpose_of_data: 'testing'
+#      in configs/configs_datasets/config_dataset_general.yaml and running
+#        python -m src.dataset_generation.main
+
+# Test data
+path_to_test_data : 'data/burgers_1D/random'
+name_test_file : 'data_testing_burgers_1D_dataset.h5'
+
+# Trained model
+path_to_model : 'saved_logs/burgers_1D/FNO/first'
+path_adaptive_sampling_scheme : 'Random_Based/demo'
+which_checkpoint : 'checkpoints/checkpoint_0'        # checkpoint_0 = baseline; checkpoint_N = after N adaptive iterations
+model : 'FNO'
+
+# Normalization statistics live in the dataset directory alongside the HDF5 files
+path_to_normalization_statistics : 'data/burgers_1D/random/'
+
+which_normalization_fields : 'min_max'
+which_normalization_parameters : 'min_max'
+
+device : 'cuda:0'
+batch_size : 128
+
+# Plotting
+trajectories_to_plot : [1, 24, 50, 68, 100, 134, 142, 150, 155, 177, 195]   # list of indices, or 'all'
+parameter_names : ['nu', 'p']
+plot_metrics_per_point : true

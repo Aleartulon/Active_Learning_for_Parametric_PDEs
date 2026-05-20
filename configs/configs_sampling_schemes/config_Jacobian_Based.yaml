@@ -1,0 +1,9 @@
+which_field_to_plot: 'solution'
+sampling_info:
+  jacobians_diversity_tolerance: 0.5
+  maximum_neighbour_distance: 0.05
+  MSE_validation_tolerance : 0.00001
+  maximum_angle : 45
+  max_number_of_new_validation_samples_per_iteration_jacobian_between_points: 5
+  max_number_of_new_validation_samples_per_iteration_mismatch_jacobian_at_point: 5
+  sampling_percentage_within_points: 0.7

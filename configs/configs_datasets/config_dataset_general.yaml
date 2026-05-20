@@ -1,0 +1,48 @@
+path_saving_dataset : 'data/'                # generated HDF5 datasets are written under this directory
+purpose_of_data : 'testing'                  # training | validation | testing
+which_normalization_fields : 'min_max'
+which_normalization_parameters : 'min_max'
+which_dataset : 'burgers_1D'                  # burgers_1D | diffusion_1D
+saving_directory_specification : 'random'
+sampling_iteration : 0
+compute_jacobians : false                     # when true, persist ∂fields/∂param via JAX-AD into a 'jacobians' h5 group
+
+sampling_info:
+
+  training:
+    which_sampling : 'random'
+    uniform :
+      number_of_samples : [3, 3]
+      boundaries : [[0.001, 0.2], [0.5, 7.0]]   # [nu, p]
+    random :
+      number_of_samples : 30
+      boundaries : [[0.001, 0.2], [0.5, 7.0]]
+    sparse :
+      number_of_samples : 30
+      boundaries : [[0.001, 0.2], [0.5, 7.0]]
+
+  validation:
+    use_jacobian_information :
+      use : false                              # only consumed by the Jacobian_Based sampling scheme
+      path_to_training_data : 'data/burgers_1D/sparse/data_training_burgers_1D_dataset.h5'
+      number_of_samples : 2
+      maximum_angle : 45
+      jacobian_diversity_tolerance : 0.5
+      maximum_neighbour_distance : 0.05
+      sampling_percentage_within_points : 0.7
+    which_sampling : 'random'
+    uniform :
+      number_of_samples : [5, 5]
+      boundaries : [[0.025, 0.19], [0.7, 6.5]]
+    random :
+      number_of_samples : 3
+      boundaries : [[0.001, 0.2], [0.5, 7.0]]
+
+  testing:
+    which_sampling : 'uniform'
+    uniform :
+      number_of_samples : [14, 14]
+      boundaries : [[0.0011, 0.199], [0.55, 6.9]]
+    random :
+      number_of_samples : 144
+      boundaries : [[0.0011, 0.199], [0.55, 6.9]]

@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Logs & outputs
+*.log
+*.out
+saved_logs/
+
+# Data & figures (generated)
+data/
+*.h5
+*.png
+!assets/*.png
+
+# Project-local scratch
+exploration/
+propositions.txt
+structure.md
+testing_pipeline-old.ipynb
+*.sh
+*.txt
+!requirements.txt

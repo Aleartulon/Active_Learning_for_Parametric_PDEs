@@ -1,0 +1,17 @@
+# Python >= 3.10 recommended
+
+# Core scientific stack
+numpy
+scipy
+matplotlib
+h5py
+pyyaml
+
+# Deep learning
+torch
+neuraloperator        # provides neuralop.models.FNO
+
+# PDE solvers
+py-pde                # finite-difference solver used by several PDE classes
+exponax               # JAX-based spectral solver (e.g. Kuramoto–Sivashinsky)
+jax

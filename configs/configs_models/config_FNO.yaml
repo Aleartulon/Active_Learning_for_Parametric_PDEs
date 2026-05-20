@@ -1,0 +1,9 @@
+n_modes: [64]
+hidden_channels: 64
+out_channels: 1
+clipping: [0, 1.5]
+n_layers : 4
+
+loss_coefficients:
+  AR: 1.0          # cap for AR loss coefficient
+  AR_strength: 0.1 # initial AR strength and per-epoch increment

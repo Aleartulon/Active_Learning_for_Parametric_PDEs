@@ -1,0 +1,38 @@
+# Where checkpoints, parameter graphs, and run artifacts are stored.
+# Layout: <physics_model>/<which_dataset>/<which_model>/<description>/...
+physics_model : 'saved_logs/'
+description : 'first'
+
+which_model : 'FNO'              # FNO | AE_NODE
+which_dataset : 'burgers_1D'     # burgers_1D | diffusion_1D
+
+epochs : 500                     # maximum epochs per training cycle (early stopping will usually cut it short)
+gamma_lr : 0.99                  # gamma of tc.optim.lr_scheduler.ExponentialLR
+early_stopping : 25
+number_of_parameters : 2
+time_of_lr_warm_up : 5
+number_of_workers : 4
+
+# Autoregressive time-window curriculum (one entry per stage).
+time_windows                              : [2, 4, 4, 11, 21, 31, 41]
+batch_sizes                               : [32, 32, 32, 16, 16, 16, 16]
+min_batches_per_epoch                     : 10
+reset_lr                                  : [false, true, false, false, false, false, false]
+reset_optimizer_state                     : false
+initial_lrs                               : [0.001, 0.0009, 0.0009, 0.0009, 0.0009, 0.0009, 0.0009]
+waiting_epochs_before_new_dataset_creation: [10, 10, 10, 10, 10, 10, 10]
+
+checkpoint : false               # if true, resume from an existing checkpoint
+device : 'cuda:0'                # falls back to CPU automatically if CUDA is unavailable
+all_on_gpu : false
+
+which_normalization_fields : 'min_max'
+which_normalization_parameters : 'min_max'
+
+dataset_creation:
+  create_initial_dataset : true  # generate the initial dataset from scratch (see config_dataset_general.yaml)
+  # The two paths below are only read when create_initial_dataset = false (i.e. to point at a
+  # dataset you have already built). They are unused in the default end-to-end demo.
+  path_to_training_dataset_to_be_used   : 'data/burgers_1D/sparse/data_training_burgers_1D_dataset.h5'
+  path_to_validation_dataset_to_be_used : 'data/burgers_1D/sparse/data_validation_burgers_1D_dataset.h5'
+  adaptive : true                # if false, a single non-adaptive training cycle is performed

@@ -1,0 +1,91 @@
+#Training information
+loss_coefficients: # coefficients that are multiplied to the loss function terms, signaling the relative importance of each [AE, TF, AUTOREGRESSIVE, TIME_GENERALIZATION]
+  AE: 1.0
+  AE_per_field : 1.0
+  TF: 1.0
+  AR_latent: 1.0
+  AR_full: 1.0
+  AR_full_per_field : 1.0
+  Random_DT: 1.0
+  regularization: 0.00000001
+  AR_latent_strength: 1.0
+  AR_full_per_field_strength: 1.0
+
+loss_coefficients_not_coupled: # coefficients that are multiplied to the loss function terms when the trainin of AE and NODE is decoupled, signaling the relative importance of each [AE, TF, AUTOREGRESSIVE, TIME_GENERALIZATION]
+  AE: 1.0
+  AE_per_field : 1.0
+  TF: 1.0
+  AR_latent: 1.0
+  AR_full: 1.0
+  AR_full_per_field : 1.0
+  Random_DT: 1.0
+  AR_latent_strength: 0.001
+  regularization: 0.0
+  full_reconstruction_strength: 0.001
+
+k: 4 # stage of the Runge-Kutta solver for the latent dynamics
+clipping: [0, 1.5] #[if 1 clipping is applied to f, maximum norm allowed to gradients]
+last_time_series_weigth_AR_latent : [false, 0.9999999999] #if true, AR loss is multiplied by weights to have the last time steps weigh less
+last_time_series_weigth_AR_full_reconstruction : [false, 0.9999999999] #if true, AR loss is multiplied by weights to have the last time steps weigh less
+is_coupled : [true, 'NODE'] #if the AutoEncoder (AE) is trained coupled with the NODE. if false, if 'AE' the AE is trained, if 'NODE' the NODE is trained.
+freeze_AE_after_a_while : [true, 0.00002, 3] # if true, AE layers are frozen during training once they reach a good enough accuracy (second entry) and window is larger than (third entry)
+path_trained_AE : '../../../../../../../scratch/ROM_datasets_ale/ASTEC/saved_logs/LOCA/AE_NODE/Models/try/' #if is_coupled : [false, 'NODE'], provide the path to the models weights of the AE
+
+autoregressive_step:
+  which_technique: 'fully_autoregressive' # fully_autoregressive'
+
+auto_encoding:
+  input_dimension_encoder: [1, 256]  # first dimension is # of channels (one if the predicted solution is a scalar field), then spatial dimensions.
+  kernel_encoder: [[5],[5],[5],[5],[5],[5]] #kernels sizes of the Encoder
+  filters_encoder: [8,16,32,32,32,32] #number of filters of the Encoder
+  strides_encoder: [[1],[2],[2],[2],[1],[1]] #strides of the Encoder
+  last_activation_encoder: false
+  latent_dimension: 30
+  kernel_decoder: [[5],[5],[5],[5],[5],[5],[5],[5]] #kernels sizes of the decoder
+  filters_decoder: [64,64,64,32,16,8] #number of middle of the decoder. First one is filters_encoder[-1] and last one is input_dimension_encoder[-2]
+  strides_decoder: [[1],[1],[2],[2],[2],[1],[1],[1]] #strides of the decoder
+  last_activation_decoder: false
+  group_norm_encoder : [false, false, false, false, false,false, false]
+  group_norm_decoder : [false,false,false,false,false,false, false,false,false]
+    
+
+#NODE
+number_of_layers_f: 4 #number of hidden Dense layers which build up the function f
+parameter_information: "concatenation" #how the parameter information is passed to f. either 'concatenation' or 'FiLM'
+n_FiLM_conditioning : 1 #number of FiLM layers (if FiLM is chosen instead of concatenation). FiLM = 1 only applies to the latent vector
+n_neurons_f: 200 #number of neurons of each layer of f
+which_solver: ['mine', false] # 'dopri5' to use adaptive RK of order 4-5. 'mine' uses mine. if true, it means it is adaptive
+scaling_output_factor: [true, 1.0] #if true, a learnable parameter is multiplied by the output, which is initialized with the second dimension. if false, the second dimension is the scalar that multiplies the output of f.
+substep_RK4 : 1 # if none, it is 1
+layer_norm_node : [false,false,false,false,false,false]
+
+#Global
+weight_decay:
+
+  encoder: 0.0
+  dfnn: 0.0
+  decoder: 0.0
+
+# for latent progression
+RK:
+  '1':
+    - [0, 0]
+    - [0, 1]
+  
+  '2':
+    - [0, 0, 0]
+    - [1, 1, 0]
+    - [0, 1/2, 1/2]
+  
+  '3':
+    - [0, 0, 0, 0]
+    - [1/2, 1/2, 0, 0]
+    - [1, -1, 2, 0]
+    - [0, 1/6, 2/3, 1/6]
+  
+  '4':
+    - [0, 0, 0, 0, 0]
+    - [1/2, 1/2, 0, 0, 0]
+    - [1/2, 0, 1/2, 0, 0]
+    - [1, 0, 0, 1, 0]
+    - [0, 1/6, 1/3, 1/3, 1/6]

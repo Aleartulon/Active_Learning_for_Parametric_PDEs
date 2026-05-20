@@ -1,0 +1,33 @@
+# If true, skip the initial non-adaptive training and load the baseline checkpoint_0 from
+# dir_adaptive_sampling/checkpoints/. For a fresh demo run, keep this false so the framework
+# trains the iteration-0 baseline itself.
+first_model_trained : false
+
+# If true, reset the model to its initial state before every adaptive retraining cycle
+# (snapshot taken in Adaptive_Sampling.__init__). False keeps fine-tuning from the previous
+# iteration's checkpoint.
+restart_training_from_scratch : false
+
+which_adaptive_sampling_scheme : 'Random_Based'   # only Random_Based is released in this repo
+description : 'demo'                              # subdirectory name under the chosen scheme
+
+batch_size : 64
+num_workers : 4
+
+maximum_number_solver_calls : 5000
+radius_neighbour : 0.08
+which_PDE : 'burgers_1D'
+
+# On resume, drop all trajectories with sampling_iteration > this and restart numbering at
+# value + 1. Set to null (or omit) for a fresh run.
+max_iteration_to_keep : null
+
+dimensions_to_sample:
+  to_sample : [0, 1]
+  fixed : []
+
+# Human-readable axis labels for plots; one per dimension, in the parameter order used by
+# the active PDE/IC. For burgers_1D with tanh IC the convention is (nu, p).
+parameter_names : ['nu', 'p']
+
+compute_jacobians_when_solving_PDE : false

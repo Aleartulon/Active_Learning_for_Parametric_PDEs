@@ -1,0 +1,21 @@
+tolerance: 0.001
+which_field_to_plot : 'solution'
+# Number of IC realizations per parameter point proposed by adaptive sampling,
+# split per purpose. Set either entry to null to defer to the PDE class default
+# (config_dataset.sampling_info[purpose].number_of_ic_realizations). useful when IC varies 
+# stochastically
+ic_realizations:
+  training: 1
+  validation: 1
+sampling_info:
+  diversity:
+    tolerance: 0.7
+    samples_per_point: 1
+
+  jacobians:
+    tolerance: 0.0001
+    samples_per_point: 1
+
+  MSE:
+    tolerance: 0.0001
+    samples_per_point: 1

@@ -1,0 +1,4 @@
+n_grid_points: 256
+domain_length: 6.283185307179586  # 2*pi
+dt: 0.001
+n_time_samples: 41

@@ -1,0 +1,15 @@
+checkpoints_to_load : #tells which checkpoint to analyze
+  compute_checkpoints: true
+  to_keep: [0,33] #extremes of np.arange(to_keep[0],to_keep[1],1)
+  to_skip: [] #which elements to remove from np.arange(to_keep[0],to_keep[1],1)
+
+ylim: # per-metric [ymin, ymax] for plot_metrics_comparison_across_checkpoints. Use null (or omit) for auto.
+  MSE_denorm: [0.0000001, 0.01]
+  RMSE_denorm: null
+  NRMSE_denorm: null
+  MSE_norm: null
+  RMSE_norm: null
+  NRMSE_norm: null
+  MSE_per_field_denorm: null
+  RMSE_per_field_denorm: null
+  NRMSE_per_field_denorm: null

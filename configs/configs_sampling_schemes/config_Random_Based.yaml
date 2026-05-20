@@ -1,0 +1,11 @@
+which_field_to_plot : 'solution'
+
+# Cumulative solver-call budget across adaptive iterations. The first entry must match the
+# size of the initial dataset built from config_dataset_general.yaml (30 sparse samples in
+# the default demo); each subsequent entry adds new randomly sampled points.
+new_points_per_sampling_iteration:
+  compare_to_existing_method : false           # when true, mirror the schedule of an existing run on disk
+  is_the_method_jacobian_based : false         # must be false when compare_to_existing_method is false
+  calls_to_the_solver_per_iteration : [30, 50, 70]
+
+ratio_validation_points : 0.1
